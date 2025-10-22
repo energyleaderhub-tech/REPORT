@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESG Report - PAT Scheme | Pulp & Paper Sector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .company-info {
+            background: #f1f8e9;
+            padding: 20px;
+            border-bottom: 1px solid #c8e6c9;
+        }
+        .company-info h2 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .company-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .info-item {
+            margin-bottom: 10px;
+        }
+        .info-item strong {
+            color: #2e7d32;
+        }
+        .editable-field {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #c8e6c9;
+            border-radius: 4px;
+            background: white;
+            font-size: 14px;
+        }
+        .edit-button {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .form-container {
+            padding: 30px;
+        }
+        .section-title {
+            font-size: 1.4em;
+            color: #2e7d32;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4caf50;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: left;
+        }
+        th {
+            background: linear-gradient(135deg, #388e3c, #4caf50);
+            color: white;
+            font-weight: 500;
+            text-align: center;
+        }
+        .year-header {
+            background: linear-gradient(135deg, #43a047, #66bb6a) !important;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .year-header.selected {
+            background: linear-gradient(135deg, #ffffff, #f5f5f5) !important;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        .year-picker {
+            position: relative;
+            display: inline-block;
+        }
+        .year-dropdown {
+            position: absolute;
+            background: white;
+            border: 1px solid #c8e6c9;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            width: 120px;
+            top: 100%;
+            left: 0;
+        }
+        .year-option {
+            padding: 8px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #e8f5e8;
+            transition: background-color 0.2s ease;
+        }
+        .year-option:hover {
+            background-color: #f1f8e9;
+        }
+        .year-option:last-child {
+            border-bottom: none;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #e8f5e8;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+        input[readonly] {
+            background-color: #f1f8e9;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        .unit-display {
+            color: #558b2f;
+            font-size: 0.9em;
+            font-style: italic;
+            font-weight: 500;
+        }
+        .button-group {
+            text-align: center;
+            margin: 40px 0 20px 0;
+            padding: 20px;
+            background: #f1f8e9;
+            border-radius: 10px;
+            border-left: 4px solid #4caf50;
+        }
+        button {
+            background: linear-gradient(135deg, #43a047, #66bb6a);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 160, 71, 0.3);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(67, 160, 71, 0.4);
+            background: linear-gradient(135deg, #388e3c, #4caf50);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #e8f5e8;
+            color: #2e7d32;
+            font-size: 0.9em;
+            border-top: 1px solid #c8e6c9;
+        }
+        .status-message {
+            text-align: center;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+        .success {
+            background: #e8f5e8;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+        .report-line {
+            border-top: 2px solid #4caf50;
+            margin: 30px 0;
+            padding-top: 20px;
+            text-align: center;
+            color: #2e7d32;
+            font-style: italic;
+        }
+        .declaration-section {
+            margin: 40px 0;
+            padding: 25px;
+            background: #f9fbe7;
+            border-radius: 10px;
+            border-left: 4px solid #c0ca33;
+        }
+        .declaration-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: #5d4037;
+        }
+        .signature-area {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .signature-box {
+            flex: 1;
+            min-width: 250px;
+            margin: 10px;
+            padding: 15px;
+            border-top: 1px solid #c8e6c9;
+        }
+        .signature-line {
+            border-bottom: 1px solid #78909c;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        .editable-name {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #c8e6c9;
+            border-radius: 4px;
+            background: white;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .github-banner {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .github-banner a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .setup-guide {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ff9800;
+        }
+        .setup-guide h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+        }
+        .setup-steps {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .setup-steps li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            th, td {
+                padding: 8px 10px;
+                font-size: 0.9em;
+            }
+            button {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+            .signature-area {
+                flex-direction: column;
+            }
+            .github-banner {
+                position: static;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="github-banner">
+        Live Preview - <a href="#" id="github-link">View on GitHub</a>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>ESG Report - PAT Scheme Data</h1>
+            <p>Environmental, Social, and Governance Reporting System</p>
+        </div>
+
+        <div class="setup-guide">
+            <h3>🚀 GitHub Pages Setup Guide</h3>
+            <ol class="setup-steps">
+                <li>Create a new repository named <strong>esg-report-pat-scheme</strong></li>
+                <li>Upload this index.html file to the repository</li>
+                <li>Go to Settings → Pages → Select "main" branch → Save</li>
+                <li>Wait a few minutes for deployment (up to 10 minutes)</li>
+                <li>Your site will be available at: <strong id="site-url">https://yourusername.github.io/esg-report-pat-scheme</strong></li>
+            </ol>
+        </div>
+
+        <div class="company-info">
+            <h2>Company Information <button class="edit-button" onclick="toggleEditMode()">Edit</button></h2>
+            <div class="company-details">
+                <div class="info-item"><strong>Name of Unit:</strong> <input type="text" class="editable-field" id="companyName" value="" placeholder="Enter company name"></div>
+                <div class="info-item"><strong>Sector:</strong> <input type="text" class="editable-field" id="sector" value="" placeholder="Enter sector"></div>
+                <div class="info-item"><strong>Year of Establishment:</strong> <input type="text" class="editable-field" id="yearEst" value="" placeholder="Enter year"></div>
+                <div class="info-item"><strong>Registration No:</strong> <input type="text" class="editable-field" id="regNo" value="" placeholder="Enter registration number"></div>
+                <div class="info-item"><strong>Plant Location:</strong> <input type="text" class="editable-field" id="plantLocation" value="" placeholder="Enter plant location"></div>
+                <div class="info-item"><strong>Plant Chief Executive:</strong> <input type="text" class="editable-field" id="ceoName" value="" placeholder="Enter CEO name"></div>
+                <div class="info-item"><strong>Energy Manager:</strong> <input type="text" class="editable-field" id="energyManager" value="" placeholder="Enter energy manager details"></div>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <!-- Section A: Production Details -->
+            <h2 class="section-title">A. Production Details</h2>
+            <table id="sectionA">
+                <thead>
+                    <tr>
+                        <th>S. No</th>
+                        <th>Particulars</th>
+                        <th>Basis/Calculation</th>
+                        <th>Unit</th>
+                        <th class="year-header" id="year1-header">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year1')">
+                                Year 1 (2023-24)
+                                <div class="year-dropdown" id="year1-dropdown"></div>
+                            </div>
+                        </th>
+                        <th class="year-header" id="year2-header">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year2')">
+                                Year 2 (2023-24)
+                                <div class="year-dropdown" id="year2-dropdown"></div>
+                            </div>
+                        </th>
+                        <th class="year-header" id="year3-header">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year3')">
+                                Year 3 (2023-24)
+                                <div class="year-dropdown" id="year3-dropdown"></div>
+                            </div>
+                        </th>
+                        <th class="year-header">Baseline Year (Average)</th>
+                        <th class="year-header">Target Year</th>
+                    </tr>
+                </thead>
+                <tbody id="dataRowsA">
+                    <!-- Rows populated by JavaScript -->
+                </tbody>
+            </table>
+
+            <!-- Section B: Energy Consumption -->
+            <h2 class="section-title">B. Energy Consumption Details</h2>
+            <table id="sectionB">
+                <thead>
+                    <tr>
+                        <th>S. No</th>
+                        <th>Particulars</th>
+                        <th>Basis/Calculation</th>
+                        <th>Unit</th>
+                        <th class="year-header" id="year1-header-b">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year1')">
+                                Year 1 (2023-24)
+                                <div class="year-dropdown" id="year1-dropdown-b"></div>
+                            </div>
+                        </th>
+                        <th class="year-header" id="year2-header-b">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year2')">
+                                Year 2 (2023-24)
+                                <div class="year-dropdown" id="year2-dropdown-b"></div>
+                            </div>
+                        </th>
+                        <th class="year-header" id="year3-header-b">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year3')">
+                                Year 3 (2023-24)
+                                <div class="year-dropdown" id="year3-dropdown-b"></div>
+                            </div>
+                        </th>
+                        <th class="year-header">Baseline Year (Average)</th>
+                        <th class="year-header">Target Year</th>
+                    </tr>
+                </thead>
+                <tbody id="dataRowsB">
+                    <!-- Rows populated by JavaScript -->
+                </tbody>
+            </table>
+
+            <!-- Section C: Electricity Details -->
+            <h2 class="section-title">C. Electricity Details</h2>
+            <table id="sectionC">
+                <thead>
+                    <tr>
+                        <th>S. No</th>
+                        <th>Particulars</th>
+                        <th>Basis/Calculation</th>
+                        <th>Unit</th>
+                        <th class="year-header" id="year1-header-c">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year1')">
+                                Year 1 (2023-24)
+                                <div class="year-dropdown" id="year1-dropdown-c"></div>
+                            </div>
+                        </th>
+                        <th class="year-header" id="year2-header-c">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year2')">
+                                Year 2 (2023-24)
+                                <div class="year-dropdown" id="year2-dropdown-c"></div>
+                            </div>
+                        </th>
+                        <th class="year-header" id="year3-header-c">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year3')">
+                                Year 3 (2023-24)
+                                <div class="year-dropdown" id="year3-dropdown-c"></div>
+                            </div>
+                        </th>
+                        <th class="year-header">Baseline Year (Average)</th>
+                        <th class="year-header">Target Year</th>
+                    </tr>
+                </thead>
+                <tbody id="dataRowsC">
+                    <!-- Rows populated by JavaScript -->
+                </tbody>
+            </table>
+
+            <!-- Section D: Fuel Consumption -->
+            <h2 class="section-title">D. Fuel Consumption</h2>
+            <table id="sectionD">
+                <thead>
+                    <tr>
+                        <th>S. No</th>
+                        <th>Particulars</th>
+                        <th>Basis/Calculation</th>
+                        <th>Unit</th>
+                        <th class="year-header" id="year1-header-d">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year1')">
+                                Year 1 (2023-24)
+                                <div class="year-dropdown" id="year1-dropdown-d"></div>
+                            </div>
+                        </th>
+                        <th class="year-header" id="year2-header-d">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year2')">
+                                Year 2 (2023-24)
+                                <div class="year-dropdown" id="year2-dropdown-d"></div>
+                            </div>
+                        </th>
+                        <th class="year-header" id="year3-header-d">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year3')">
+                                Year 3 (2023-24)
+                                <div class="year-dropdown" id="year3-dropdown-d"></div>
+                            </div>
+                        </th>
+                        <th class="year-header">Baseline Year (Average)</th>
+                        <th class="year-header">Target Year</th>
+                    </tr>
+                </thead>
+                <tbody id="dataRowsD">
+                    <!-- Rows populated by JavaScript -->
+                </tbody>
+            </table>
+
+            <!-- Section E: Specific Energy Consumption -->
+            <h2 class="section-title">E. Specific Energy Consumption</h2>
+            <table id="sectionE">
+                <thead>
+                    <tr>
+                        <th>S. No</th>
+                        <th>Particulars</th>
+                        <th>Basis/Calculation</th>
+                        <th>Unit</th>
+                        <th class="year-header" id="year1-header-e">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year1')">
+                                Year 1 (2023-24)
+                                <div class="year-dropdown" id="year1-dropdown-e"></div>
+                            </div>
+                        </th>
+                        <th class="year-header" id="year2-header-e">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year2')">
+                                Year 2 (2023-24)
+                                <div class="year-dropdown" id="year2-dropdown-e"></div>
+                            </div>
+                        </th>
+                        <th class="year-header" id="year3-header-e">
+                            <div class="year-picker" onclick="showYearDropdown(this, 'year3')">
+                                Year 3 (2023-24)
+                                <div class="year-dropdown" id="year3-dropdown-e"></div>
+                            </div>
+                        </th>
+                        <th class="year-header">Baseline Year (Average)</th>
+                        <th class="year-header">Target Year</th>
+                    </tr>
+                </thead>
+                <tbody id="dataRowsE">
+                    <!-- Rows populated by JavaScript -->
+                </tbody>
+            </table>
+
+            <!-- Declaration Section -->
+            <div class="declaration-section">
+                <div class="declaration-text">
+                    I _____________________________ solemnly declare that to the best of my knowledge the information given in the above Form I there to is correct and complete. I also declare that the information provided for Normalization is limited to external factors only.
+                </div>
+                
+                <div class="signature-area">
+                    <div class="signature-box">
+                        <div class="signature-line">Signature of Energy Manager</div>
+                        <input type="text" class="editable-name" id="engineerName" value="" placeholder="Enter energy manager name">
+                        <div>Date: <input type="date" class="editable-field" id="signatureDate"></div>
+                        <div>Place: <input type="text" class="editable-field" id="signaturePlace" placeholder="Enter place"></div>
+                    </div>
+                    
+                    <div class="signature-box">
+                        <div class="signature-line">(Signature of the Chief Executive)</div>
+                        <div>Organisation Seal</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Line -->
+            <div class="report-line">
+                This ESG Report has been generated as per PAT Scheme requirements for sustainable development and energy conservation.
+            </div>
+
+            <!-- Status Message -->
+            <div id="statusMessage" class="status-message"></div>
+
+            <!-- Button Group -->
+            <div class="button-group">
+                <button onclick="saveData()">💾 Save ESG Data</button>
+                <button onclick="exportToPDF()">📄 Download PDF Report</button>
+                <button onclick="exportToCSV()">📊 Export to CSV</button>
+                <button onclick="printReport()">🖨️ Print Report</button>
+                <button onclick="resetData()">🔄 Reset Data</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 ESG Reporting System | PAT Scheme Compliance | Sustainable Development Goals</p>
+        </div>
+    </div>
+
+    <script>
+        // Data structure with empty fields for user input
+        const esgData = {
+            sectionA: [
+                // Production Details
+                { sno: "A1", particulars: "Bleached Pulp Production Capacity from Wood", basis: "Annual Installed Capacity", unit: "Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "A2", particulars: "Total Bleached Pulp Production Capacity", basis: "Wood+Agro+RCF", unit: "Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "A3", particulars: "Total Bleached Pulp Production from Wood", basis: "Annual", unit: "Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "A4", particulars: "Total Bleached Pulp Production", basis: "Wood+Agro+RCF", unit: "Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "A5", particulars: "Capacity Utilisation (Bleached Pulp Mill)", basis: "Production/Capacity x 100", unit: "%", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "A6", particulars: "Total Paper Board & Kraft paper Production Capacity", basis: "Annual Installed Capacity", unit: "Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "A7", particulars: "Total Paper, paper board, speciality and newsprint Production Capacity", basis: "Sum of all capacities", unit: "Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "A8", particulars: "Total Paper Board & Kraft paper Production", basis: "Annual", unit: "Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "A9", particulars: "Total Paper, paper board, speciality and newsprint Production", basis: "Sum of all productions", unit: "Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "A10", particulars: "Capacity Utilisation (Paper)", basis: "Production/Capacity x 100", unit: "%", year1: "", year2: "", year3: "", baseline: "", target: "" }
+            ],
+            sectionB: [
+                // Energy Consumption Details
+                { sno: "B1", particulars: "Total Electricity Purchased from Grid/Other Source", basis: "Annual", unit: "Million kwh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "B2", particulars: "Total Electricity Generated", basis: "Annual", unit: "Million kwh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "B3", particulars: "Total Electricity Exported", basis: "Annual", unit: "Million kwh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "B4", particulars: "Total Electrical Energy Consumption", basis: "Annual", unit: "Million kwh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "B5", particulars: "Total Solid Fuel Consumption", basis: "Annual", unit: "Million kCal", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "B6", particulars: "Total Liquid Fuel Consumption", basis: "Annual", unit: "Million kCal", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "B7", particulars: "Total Gaseous Fuel Consumption", basis: "Annual", unit: "Million kCal", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "B8", particulars: "Total Thermal Energy Consumption", basis: "Annual", unit: "Million kCal", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "B9", particulars: "Total Energy Consumption (Thermal + Electrical)", basis: "Annual", unit: "TOE", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "B10", particulars: "Total Normalized Energy Consumption (Thermal + Electrical)", basis: "Annual", unit: "TOE", year1: "", year2: "", year3: "", baseline: "", target: "" }
+            ],
+            sectionC: [
+                // Electricity Details
+                { sno: "C1", particulars: "Purchased Electricity from grid (SEB)", basis: "Annual", unit: "Lakh kWh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "C2", particulars: "Renewable Electricity (Through Wheeling)", basis: "Annual", unit: "Lakh kWh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "C3", particulars: "Total Electricity Purchased from grid/ Other", basis: "Sum of all sources", unit: "Lakh kWh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "C4", particulars: "Steam Turbine/Generator -1 Installed Capacity", basis: "Annual", unit: "MW", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "C5", particulars: "Steam Turbine/Generator -1 Annual Gross Unit generation", basis: "Annual", unit: "Lakh kWh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "C6", particulars: "Steam Turbine/Generator -1 Auxiliary Power Consumption", basis: "Annual", unit: "Lakh kWh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "C7", particulars: "Steam Turbine/Generator -1 Plant Load Factor (PLF)", basis: "Annual", unit: "%", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "C8", particulars: "Steam Turbine/Generator -2 Installed Capacity", basis: "Annual", unit: "MW", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "C9", particulars: "Steam Turbine/Generator -2 Annual Gross Unit generation", basis: "Annual", unit: "Lakh kWh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "C10", particulars: "Steam Turbine/Generator -2 Auxiliary Power Consumption", basis: "Annual", unit: "Lakh kWh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "C11", particulars: "Steam Turbine/Generator -2 Plant Load Factor (PLF)", basis: "Annual", unit: "%", year1: "", year2: "", year3: "", baseline: "", target: "" }
+            ],
+            sectionD: [
+                // Fuel Consumption
+                { sno: "D1", particulars: "Wood Pulp Mill Steam Consumption (MP)", basis: "Annual", unit: "Tonne-MP", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "D2", particulars: "Wood Pulp Mill Steam Consumption (LP)", basis: "Annual", unit: "Tonne-LP", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "D3", particulars: "Wood Pulp Mill Power Consumption", basis: "Annual", unit: "kWh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "D4", particulars: "Paper Machine -1 Steam Consumption (MP)", basis: "Annual", unit: "Tonne-MP", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "D5", particulars: "Paper Machine -1 Steam Consumption (LP)", basis: "Annual", unit: "Tonne-LP", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "D6", particulars: "Paper Machine -1 Power Consumption", basis: "Annual", unit: "kWh", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "D7", particulars: "Total Steam Generation (Cogen)", basis: "Annual", unit: "Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "D8", particulars: "Total Operating Efficiency of Boiler (Cogen)", basis: "Annual", unit: "%", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "D9", particulars: "Total Steam Generation (Process Boiler)", basis: "Annual", unit: "Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "D10", particulars: "Total Operating Efficiency of Boiler (Process Boiler)", basis: "Annual", unit: "%", year1: "", year2: "", year3: "", baseline: "", target: "" }
+            ],
+            sectionE: [
+                // Specific Energy Consumption
+                { sno: "E1", particulars: "Specific Energy Consumption (Without Normalization)", basis: "Total Energy/Production", unit: "TOE/Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "E2", particulars: "Specific Energy Consumption (Normalized)", basis: "Normalized Energy/Production", unit: "TOE/Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "E3", particulars: "Wood Pulp Mill Steam-MP Specific Consumption", basis: "Steam/Production", unit: "T-MP/Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "E4", particulars: "Wood Pulp Mill Steam-LP Specific Consumption", basis: "Steam/Production", unit: "T-LP/Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "E5", particulars: "Wood Pulp Mill Power Specific Consumption", basis: "Power/Production", unit: "kWh/Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                
+                { sno: "E6", particulars: "Paper Machine -1 Steam-MP Specific Consumption", basis: "Steam/Production", unit: "T-MP/Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "E7", particulars: "Paper Machine -1 Steam-LP Specific Consumption", basis: "Steam/Production", unit: "T-LP/Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "E8", particulars: "Paper Machine -1 Power Specific Consumption", basis: "Power/Production", unit: "kWh/Tonne", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "E9", particulars: "Weighted Specific Energy Consumption (Cogen Boilers)", basis: "Energy/Steam", unit: "kcal/kg of Steam", year1: "", year2: "", year3: "", baseline: "", target: "" },
+                { sno: "E10", particulars: "Weighted Specific Energy Consumption (Process Boiler)", basis: "Energy/Steam", unit: "kcal/kg of Steam", year1: "", year2: "", year3: "", baseline: "", target: "" }
+            ]
+        };
+
+        // Company information with empty fields
+        let companyInfo = {
+            companyName: "",
+            sector: "",
+            yearEst: "",
+            regNo: "",
+            plantLocation: "",
+            ceoName: "",
+            energyManager: "",
+            engineerName: "",
+            signatureDate: "",
+            signaturePlace: ""
+        };
+
+        // Year options for dropdown
+        const YEAR_OPTIONS = [];
+        for (let year = 2020; year <= 2030; year++) {
+            YEAR_OPTIONS.push(`${year}-${(year + 1).toString().slice(-2)}`);
+        }
+
+        // Populate tables with data
+        function populateTables() {
+            populateSection('A', esgData.sectionA);
+            populateSection('B', esgData.sectionB);
+            populateSection('C', esgData.sectionC);
+            populateSection('D', esgData.sectionD);
+            populateSection('E', esgData.sectionE);
+            
+            // Populate year dropdowns
+            populateYearDropdowns();
+            
+            // Load saved company info
+            loadCompanyInfo();
+        }
+
+        function populateSection(section, data) {
+            const tbody = document.getElementById(`dataRows${section}`);
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+
+            data.forEach((row, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${row.sno}</strong></td>
+                    <td>${row.particulars}</td>
+                    <td><span class="unit-display">${row.basis}</span></td>
+                    <td><span class="unit-display">${row.unit}</span></td>
+                    <td><input type="text" value="${row.year1}" onchange="updateData('${section}', ${index}, 'year1', this.value)" placeholder="Enter value"></td>
+                    <td><input type="text" value="${row.year2}" onchange="updateData('${section}', ${index}, 'year2', this.value)" placeholder="Enter value"></td>
+                    <td><input type="text" value="${row.year3}" onchange="updateData('${section}', ${index}, 'year3', this.value)" placeholder="Enter value"></td>
+                    <td><input type="text" value="${row.baseline}" onchange="updateData('${section}', ${index}, 'baseline', this.value)" placeholder="Enter value"></td>
+                    <td><input type="text" value="${row.target}" onchange="updateData('${section}', ${index}, 'target', this.value)" placeholder="Enter value"></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Populate year dropdowns
+        function populateYearDropdowns() {
+            const dropdowns = document.querySelectorAll('.year-dropdown');
+            dropdowns.forEach(dropdown => {
+                dropdown.innerHTML = '';
+                YEAR_OPTIONS.forEach(year => {
+                    const option = document.createElement('div');
+                    option.className = 'year-option';
+                    option.textContent = year;
+                    option.onclick = function() {
+                        updateYearHeader(dropdown.parentElement, year);
+                        dropdown.style.display = 'none';
+                    };
+                    dropdown.appendChild(option);
+                });
+            });
+        }
+
+        // Show year dropdown
+        function showYearDropdown(element, yearId) {
+            // Remove any existing dropdown
+            const existingDropdown = document.querySelector('.year-dropdown.show');
+            if (existingDropdown) {
+                existingDropdown.classList.remove('show');
+                existingDropdown.style.display = 'none';
+            }
+
+            // Show dropdown
+            const dropdown = element.querySelector('.year-dropdown');
+            dropdown.classList.add('show');
+            dropdown.style.display = 'block';
+
+            // Close dropdown when clicking outside
+            setTimeout(() => {
+                const closeDropdown = function(e) {
+                    if (!dropdown.contains(e.target) && e.target !== element) {
+                        dropdown.classList.remove('show');
+                        dropdown.style.display = 'none';
+                        document.removeEventListener('click', closeDropdown);
+                    }
+                };
+                document.addEventListener('click', closeDropdown);
+            }, 0);
+        }
+
+        // Update year header
+        function updateYearHeader(element, year) {
+            element.textContent = `Year ${element.textContent.split(' ')[1]} (${year})`;
+        }
+
+        // Toggle edit mode for company info
+        function toggleEditMode() {
+            const fields = document.querySelectorAll('.editable-field');
+            const isReadOnly = fields[0].readOnly;
+            
+            fields.forEach(field => {
+                field.readOnly = !isReadOnly;
+                field.style.backgroundColor = isReadOnly ? 'white' : '#f1f8e9';
+            });
+            
+            const button = document.querySelector('.edit-button');
+            button.textContent = isReadOnly ? 'Save' : 'Edit';
+            
+            if (!isReadOnly) {
+                // Save company info when switching from edit mode
+                saveCompanyInfo();
+            }
+        }
+
+        // Load company info
+        function loadCompanyInfo() {
+            const savedInfo = localStorage.getItem('companyInfo');
+            if (savedInfo) {
+                companyInfo = JSON.parse(savedInfo);
+            }
+            
+            document.getElementById('companyName').value = companyInfo.companyName;
+            document.getElementById('sector').value = companyInfo.sector;
+            document.getElementById('yearEst').value = companyInfo.yearEst;
+            document.getElementById('regNo').value = companyInfo.regNo;
+            document.getElementById('plantLocation').value = companyInfo.plantLocation;
+            document.getElementById('ceoName').value = companyInfo.ceoName;
+            document.getElementById('energyManager').value = companyInfo.energyManager;
+            document.getElementById('engineerName').value = companyInfo.engineerName;
+            document.getElementById('signatureDate').value = companyInfo.signatureDate;
+            document.getElementById('signaturePlace').value = companyInfo.signaturePlace;
+        }
+
+        // Save company info
+        function saveCompanyInfo() {
+            companyInfo.companyName = document.getElementById('companyName').value;
+            companyInfo.sector = document.getElementById('sector').value;
+            companyInfo.yearEst = document.getElementById('yearEst').value;
+            companyInfo.regNo = document.getElementById('regNo').value;
+            companyInfo.plantLocation = document.getElementById('plantLocation').value;
+            companyInfo.ceoName = document.getElementById('ceoName').value;
+            companyInfo.energyManager = document.getElementById('energyManager').value;
+            companyInfo.engineerName = document.getElementById('engineerName').value;
+            companyInfo.signatureDate = document.getElementById('signatureDate').value;
+            companyInfo.signaturePlace = document.getElementById('signaturePlace').value;
+            
+            localStorage.setItem('companyInfo', JSON.stringify(companyInfo));
+        }
+
+        // Update data and auto-calculate baseline
+        function updateData(section, index, field, value) {
+            const dataArray = getDataArray(section);
+            if (!dataArray || !dataArray[index]) return;
+            
+            dataArray[index][field] = value;
+            
+            if (['year1', 'year2', 'year3'].includes(field)) {
+                const row = dataArray[index];
+                if (row.year1 && row.year2 && row.year3) {
+                    const avg = (parseFloat(row.year1) + parseFloat(row.year2) + parseFloat(row.year3)) / 3;
+                    row.baseline = avg.toFixed(2);
+                    populateTables();
+                }
+            }
+        }
+
+        // Helper function to get the correct data array
+        function getDataArray(section) {
+            switch(section) {
+                case 'A': return esgData.sectionA;
+                case 'B': return esgData.sectionB;
+                case 'C': return esgData.sectionC;
+                case 'D': return esgData.sectionD;
+                case 'E': return esgData.sectionE;
+                default: return null;
+            }
+        }
+
+        // Save user data
+        function saveData() {
+            localStorage.setItem('esgData', JSON.stringify(esgData));
+            saveCompanyInfo();
+            showStatus('✅ ESG Data saved successfully!', 'success');
+        }
+
+        // Export to CSV
+        function exportToCSV() {
+            let csv = 'Section,S.No,Particulars,Basis/Calculation,Unit,Year1,Year2,Year3,Baseline,Target\n';
+            
+            const sections = ['A', 'B', 'C', 'D', 'E'];
+            sections.forEach(section => {
+                const dataArray = getDataArray(section);
+                if (dataArray) {
+                    dataArray.forEach(row => {
+                        csv += `"${section}","${row.sno}","${row.particulars}","${row.basis}","${row.unit}","${row.year1}","${row.year2}","${row.year3}","${row.baseline}","${row.target}"\n`;
+                    });
+                }
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `esg-report-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            showStatus('📊 CSV file downloaded successfully!', 'success');
+        }
+
+        // Export to PDF
+        function exportToPDF() {
+            showStatus('🔄 Generating PDF report...', 'success');
+            
+            const originalTitle = document.title;
+            document.title = `ESG Report - PAT Scheme - ${new Date().toISOString().split('T')[0]}`;
+            
+            window.print();
+            
+            document.title = originalTitle;
+            setTimeout(() => {
+                showStatus('📄 PDF ready! Use browser print to save as PDF.', 'success');
+            }, 1000);
+        }
+
+        // Print Report
+        function printReport() {
+            window.print();
+        }
+
+        // Reset data
+        function resetData() {
+            if (confirm('Are you sure you want to reset all data to empty values?')) {
+                // Clear all data
+                Object.keys(esgData).forEach(section => {
+                    esgData[section].forEach(row => {
+                        row.year1 = "";
+                        row.year2 = "";
+                        row.year3 = "";
+                        row.baseline = "";
+                        row.target = "";
+                    });
+                });
+                
+                // Clear company info
+                companyInfo = {
+                    companyName: "",
+                    sector: "",
+                    yearEst: "",
+                    regNo: "",
+                    plantLocation: "",
+                    ceoName: "",
+                    energyManager: "",
+                    engineerName: "",
+                    signatureDate: "",
+                    signaturePlace: ""
+                };
+                
+                // Clear localStorage
+                localStorage.removeItem('esgData');
+                localStorage.removeItem('companyInfo');
+                
+                // Repopulate tables
+                populateTables();
+                
+                showStatus('🔄 All data has been reset!', 'success');
+            }
+        }
+
+        // Show status message
+        function showStatus(message, type) {
+            const statusEl = document.getElementById('statusMessage');
+            if (!statusEl) return;
+            
+            statusEl.textContent = message;
+            statusEl.className = `status-message ${type}`;
+            statusEl.style.display = 'block';
+            
+            setTimeout(() => {
+                statusEl.style.display = 'none';
+            }, 5000);
+        }
+
+        // Auto-detect GitHub repository URL
+        function detectGitHubRepo() {
+            const currentUrl = window.location.href;
+            if (currentUrl.includes('github.io')) {
+                const repoName = currentUrl.split('/')[3];
+                const username = currentUrl.split('/')[2].split('.')[0];
+                const repoUrl = `https://github.com/${username}/${repoName}`;
+                document.getElementById('github-link').href = repoUrl;
+                document.getElementById('site-url').textContent = currentUrl;
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            populateTables();
+            detectGitHubRepo();
+        });
+    </script>
+</body>
+</html>
